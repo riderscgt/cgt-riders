@@ -2,14 +2,14 @@
 title: CGT convoca huelga estatal en todo el sector de delivery para los próximos 25 de diciembre y 1 de enero
 date: 2026-12-21T00:37:00
 categoria: campanas
-resumen: Desde la sección de CGT en Glovo, así como compañeras y compañeros del sector rider hemos convocado huelga estatal para los días 25 de diciembre (las 24h del día) y hasta las 9:00h del 26 de diciembre y el 1 de enero (las 24h del día) y hasta las 9:00h del 2 de enero.
+resumen: Desde la sección de CGT  en el sector rider hemos convocado huelga estatal para los días 25 de diciembre y 1 de enero, ampliándose hasta 9:00h del día siguiente.
 imagen: /assets/uploads/WhatsApp-Image-2026-12-17-at-23.15.52-ry03w5n3sjxi5duq93bzqlwg9aw4rc32j5yj54nb40 (1).jpeg
 autor: CGT Riders
 destacada: true
 borrador: false
 ---
 
-[Únete a la CGT para luchar en el sector rider](https://forms.gle/D2rpG7PB5C9JKwJz6) • [Canal de WhatsApp CGT Riders](https://whatsapp.com/channel/0029VbBxyAAGpLHKLN2PBA1r)
+**[Únete a la CGT para luchar en el sector rider](https://forms.gle/D2rpG7PB5C9JKwJz6)** **•** **[Canal de WhatsApp CGT Riders](https://whatsapp.com/channel/0029VbBxyAAGpLHKLN2PBA1r)**
 
 Desde la sección de CGT en Glovo, así como compañeras y compañeros del sector rider donde lo único que nos diferencia es la empresa, pero no las condiciones laborales penosas, hemos convocado huelga estatal para los días 25 de diciembre (las 24h del día) y hasta las 9:00h del 26 de diciembre y el 1 de enero (las 24h del día) y hasta las 9:00h del 2 de enero.
 
