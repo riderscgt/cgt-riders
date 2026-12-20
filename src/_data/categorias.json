@@ -1,0 +1,10 @@
+{
+  "lista": [
+    { "slug": "comunicados", "nombre": "Comunicados", "descripcion": "Notas de prensa y posicionamientos de CGT Riders." },
+    { "slug": "campanas", "nombre": "Campañas y movilizaciones", "descripcion": "Paros, concentraciones y campañas en marcha." },
+    { "slug": "juicios", "nombre": "Juicios y sentencias", "descripcion": "Procesos judiciales, sentencias e Inspección de Trabajo." },
+    { "slug": "plataformas", "nombre": "Empresas y plataformas", "descripcion": "Lo que hacen las plataformas y cómo responder." },
+    { "slug": "internacional", "nombre": "Internacional", "descripcion": "Solidaridad y luchas de riders en otros países." },
+    { "slug": "cronicas", "nombre": "Crónicas y fotos", "descripcion": "Reportajes gráficos de acciones y asambleas." }
+  ]
+}

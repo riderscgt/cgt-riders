@@ -1,0 +1,7 @@
+{
+  "lista": [
+    { "territorio": "Madrid", "contacto": "madrid@ejemplo.org", "texto": "Ejemplo: sustituye por los datos reales del territorio." },
+    { "territorio": "Catalunya", "contacto": "catalunya@ejemplo.org", "texto": "Ejemplo: sustituye por los datos reales del territorio." },
+    { "territorio": "València", "contacto": "valencia@ejemplo.org", "texto": "Ejemplo: sustituye por los datos reales del territorio." }
+  ]
+}

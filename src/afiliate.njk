@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: Afíliate
+permalink: /afiliate/
+---
+<section class="wrap bloque afil">
+  <div>
+    <h1 class="titulo-pagina">{{ afiliacion.titulo }}</h1>
+    <p class="entradilla">{{ afiliacion.intro }}</p>
+
+    <form class="form" action="{{ site.formulario }}" method="POST">
+      <input type="hidden" name="_subject" value="Nueva afiliación">
+      <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off">
+      <label>Nombre <input name="nombre" required autocomplete="given-name"></label>
+      <label>Apellidos <input name="apellidos" required autocomplete="family-name"></label>
+      <label>Teléfono <input name="telefono" type="tel" autocomplete="tel"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Provincia
+        <select name="provincia" required>
+          <option value="">Selecciona…</option>
+          {% for p in provincias %}<option>{{ p }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Ciudad o localidad <input name="localidad"></label>
+      <label>Código postal <input name="cp" inputmode="numeric" pattern="[0-9]{5}"></label>
+      <label>Empresa o plataforma (Glovo, Uber Eats, otra…) <input name="plataforma"></label>
+      <label class="check"><input type="checkbox" name="novedades" value="si"> Quiero recibir noticias y novedades por correo</label>
+      <label class="check"><input type="checkbox" name="privacidad" required> Acepto la <a href="{{ '/privacidad/' | url }}">política de privacidad</a></label>
+      <button class="boton" type="submit">Enviar afiliación</button>
+    </form>
+
+    <div class="aviso">
+      <p>{{ afiliacion.cuota }}</p>
+      <p>{{ afiliacion.pago }}</p>
+      {% if afiliacion.programa_url %}<p><a href="{{ afiliacion.programa_url | url }}">Lee aquí nuestro programa completo</a></p>{% endif %}
+    </div>
+  </div>
+
+  <aside>
+    <h2 class="titulo-bloque">Motivos para afiliarte</h2>
+    <ol class="motivos">
+      {% for m in afiliacion.motivos %}<li><strong>{{ m.titulo }}</strong><span>{{ m.texto }}</span></li>{% endfor %}
+    </ol>
+  </aside>
+</section>

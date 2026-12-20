@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.nombre }}</title>
+  <meta name="description" content="{{ resumen or site.descripcion }}">
+  <meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title or site.nombre }}">
+  <meta property="og:description" content="{{ resumen or site.descripcion }}">
+  {% set og = imagen or site.logo %}{% if og %}<meta property="og:image" content="{{ site.url }}{{ og | url }}">{% endif %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.nombre }}" href="{{ '/feed.xml' | url }}">
+  <link rel="icon" href="{% if site.logo %}{{ site.logo | url }}{% else %}{{ '/assets/favicon.svg' | url }}{% endif %}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+  <style>:root{--primario:{{ site.color }}}</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="cab">
+  <div class="barra">
+    <div class="wrap barra-in">
+      <nav class="redes" aria-label="Redes sociales">
+        {% for r in site.redes %}<a href="{{ r.url }}" rel="me noopener" target="_blank">{{ r.nombre }}</a>{% endfor %}
+      </nav>
+      <a href="{{ '/buscar/' | url }}">Buscar</a>
+    </div>
+  </div>
+  <div class="wrap marca-fila">
+    <a class="marca" href="{{ '/' | url }}">
+      {% if site.logo %}<img class="logo" src="{{ site.logo | url }}" alt="" width="60" height="60">{% else %}<span class="sello" aria-hidden="true">{{ site.nombre | siglas }}</span>{% endif %}
+      <span class="marca-txt"><strong>{{ site.nombre }}</strong><small>{{ site.lema }}</small></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+  <nav id="menu" class="menu" aria-label="Principal">
+    <ul class="wrap">
+      {% for it in menu.items %}
+      <li{% if it.subitems.length %} class="con-sub"{% endif %}>
+        <a href="{{ it.url | url }}">{{ it.titulo }}</a>
+        {% if it.subitems.length %}
+        <ul class="sub">
+          {% for s in it.subitems %}<li><a href="{{ s.url | url }}">{{ s.titulo }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+  {{ content | safe }}
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-grid">
+    <div>
+      <strong>{{ site.nombre }}</strong>
+      <p>{{ site.descripcion }}</p>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+    <div>
+      <strong>Secciones</strong>
+      <ul>
+        {% for it in menu.items %}<li><a href="{{ it.url | url }}">{{ it.titulo }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <strong>Síguenos</strong>
+      <ul>
+        {% for r in site.redes %}<li><a href="{{ r.url }}" rel="me noopener" target="_blank">{{ r.nombre }}</a></li>{% endfor %}
+        <li><a href="{{ '/feed.xml' | url }}">RSS</a></li>
+        {% if site.boletin %}<li><a href="{{ site.boletin }}">Boletín</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pie-fin">
+    <span>© {{ anio }} {{ site.nombre }}</span>
+    <a href="{{ '/privacidad/' | url }}">Privacidad</a>
+  </div>
+</footer>
+
+<script>
+  const b = document.querySelector('.burger'), m = document.getElementById('menu');
+  b.addEventListener('click', () => {
+    const open = m.classList.toggle('abierto');
+    b.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>

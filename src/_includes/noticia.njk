@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+{% set cat = categorias.lista | buscarCat(categoria) %}
+<article class="wrap articulo" data-pagefind-body>
+  <header>
+    <p class="meta">{% if cat %}<a class="etiqueta" href="{{ ('/categoria/' + cat.slug + '/') | url }}">{{ cat.nombre }}</a>{% endif %}<time datetime="{{ page.date | fechaIso }}">{{ page.date | fecha }}</time>{% if autor %} · {{ autor }}{% endif %}</p>
+    <h1 data-pagefind-meta="title">{{ title }}</h1>
+    {% if resumen %}<p class="entradilla">{{ resumen }}</p>{% endif %}
+  </header>
+  {% if imagen %}<figure><img src="{{ imagen | url }}" alt="{{ title }}"></figure>{% endif %}
+  <div class="texto">{{ content | safe }}</div>
+  <p class="compartir">Compartir:
+    <a href="https://t.me/share/url?url={{ (site.url + (page.url | url)) | urlencode }}&text={{ title | urlencode }}" rel="noopener">Telegram</a> ·
+    <a href="https://wa.me/?text={{ (title + ' ' + site.url + (page.url | url)) | urlencode }}" rel="noopener">WhatsApp</a> ·
+    <a href="https://x.com/intent/post?url={{ (site.url + (page.url | url)) | urlencode }}&text={{ title | urlencode }}" rel="noopener">X</a>
+  </p>
+</article>
+
+{% set rel = collections.noticias | relacionadas(categoria, page.url) %}
+{% if rel.length %}
+<section class="wrap bloque">
+  <h2 class="titulo-bloque">Más en {{ cat.nombre }}</h2>
+  <div class="rejilla">
+    {% for p in rel %}{% include "tarjeta.njk" %}{% endfor %}
+  </div>
+</section>
+{% endif %}

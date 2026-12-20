@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Contacto
+permalink: /contacto/
+---
+<section class="wrap bloque estrecho">
+  <h1 class="titulo-pagina">Contacta con nosotros</h1>
+  <p class="entradilla">Escríbenos para prensa, consultas, tu caso concreto o para organizar tu ciudad. También en <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  <form class="form" action="{{ site.formulario }}" method="POST">
+    <input type="hidden" name="_subject" value="Mensaje desde la web">
+    <input type="text" name="_gotcha" class="trampa" tabindex="-1" autocomplete="off">
+    <label>Nombre <input name="nombre" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Asunto
+      <select name="asunto">
+        <option>Consulta general</option>
+        <option>Prensa</option>
+        <option>Mi caso (despido, sanción, desactivación)</option>
+        <option>Organizar mi ciudad</option>
+      </select>
+    </label>
+    <label>Mensaje <textarea name="mensaje" rows="6" required></textarea></label>
+    <label class="check"><input type="checkbox" name="privacidad" required> Acepto la <a href="{{ '/privacidad/' | url }}">política de privacidad</a></label>
+    <button class="boton" type="submit">Enviar</button>
+  </form>
+</section>

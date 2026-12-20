@@ -1,0 +1,37 @@
+{
+  "nombre": "CGT Riders",
+  "lema": "Sección estatal · Reparto y plataformas",
+  "descripcion": "Web de la sección estatal de CGT Riders: comunicados, campañas, juicios, derechos y cómo afiliarte.",
+  "url": "https://riderscgt.github.io",
+  "color": "#e30613",
+  "logo": "/assets/img/logo.jpg",
+  "email": "prensa@ejemplo.org",
+  "formulario": "https://formspree.io/f/TU_ID",
+  "boletin": "",
+  "redes": [
+    {
+      "nombre": "X",
+      "url": "https://x.com/cgt_delivery"
+    }
+  ],
+  "cta": [
+    {
+      "titulo": "Afíliate a CGT",
+      "texto": "Organízate con tus compañeras y compañeros de reparto.",
+      "boton": "Quiero afiliarme",
+      "url": "/afiliate/"
+    },
+    {
+      "titulo": "Cuéntanos tu caso",
+      "texto": "Despidos, sanciones, desactivaciones, accidentes: escríbenos y te orientamos.",
+      "boton": "Pedir asesoramiento",
+      "url": "/contacto/"
+    },
+    {
+      "titulo": "Organiza tu ciudad",
+      "texto": "Te ayudamos a montar una sección de riders en tu territorio.",
+      "boton": "Ver territorios",
+      "url": "/territorios/"
+    }
+  ]
+}

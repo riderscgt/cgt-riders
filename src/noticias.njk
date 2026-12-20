@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Noticias
+pagination:
+  data: collections.noticias
+  size: 12
+  alias: lote
+permalink: "/noticias/{% if pagination.pageNumber > 0 %}pagina/{{ pagination.pageNumber + 1 }}/{% endif %}"
+eleventyExcludeFromCollections: true
+---
+<section class="wrap bloque">
+  <h1 class="titulo-pagina">Noticias</h1>
+  <div class="rejilla">
+    {% for p in lote %}{% include "tarjeta.njk" %}{% endfor %}
+  </div>
+  {% if pagination.pages.length > 1 %}
+  <nav class="paginacion" aria-label="Paginación">
+    {% if pagination.href.previous %}<a href="{{ pagination.href.previous | url }}">← Más recientes</a>{% endif %}
+    <span>Página {{ pagination.pageNumber + 1 }} de {{ pagination.pages.length }}</span>
+    {% if pagination.href.next %}<a href="{{ pagination.href.next | url }}">Más antiguas →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

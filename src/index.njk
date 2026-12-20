@@ -1,0 +1,63 @@
+---
+layout: base.njk
+title: ""
+---
+{% set dest = collections.noticias | destacada %}
+{% set resto = collections.noticias | sinUrl(dest.url) %}
+
+{% if dest %}
+{% set cat = categorias.lista | buscarCat(dest.data.categoria) %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <a class="hero-img" href="{{ dest.url | url }}" tabindex="-1" aria-hidden="true">
+      {% if dest.data.imagen %}<img src="{{ dest.data.imagen | url }}" alt="">{% else %}<span class="sin-img grande">{{ cat.nombre }}</span>{% endif %}
+    </a>
+    <div class="hero-txt">
+      <p class="meta">{% if cat %}<a class="etiqueta" href="{{ ('/categoria/' + cat.slug + '/') | url }}">{{ cat.nombre }}</a>{% endif %}<time datetime="{{ dest.date | fechaIso }}">{{ dest.date | fecha }}</time></p>
+      <h1><a href="{{ dest.url | url }}">{{ dest.data.title }}</a></h1>
+      {% if dest.data.resumen %}<p class="entradilla">{{ dest.data.resumen }}</p>{% endif %}
+      <a class="boton" href="{{ dest.url | url }}">Leer la noticia</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-fila">
+  <div class="wrap cta-grid">
+    {% for c in site.cta %}
+    <div class="cta">
+      <h2>{{ c.titulo }}</h2>
+      <p>{{ c.texto }}</p>
+      <a class="boton claro" href="{{ c.url | url }}">{{ c.boton }}</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap bloque">
+  <h2 class="titulo-bloque">Últimas noticias</h2>
+  <div class="rejilla">
+    {% for p in resto | primeros(6) %}{% include "tarjeta.njk" %}{% endfor %}
+  </div>
+</section>
+
+<section class="wrap bloque dos-col">
+  <div>
+    {% set tit = resto | saltar(6) | primeros(8) %}
+    {% if tit.length %}<h2 class="titulo-bloque">Titulares</h2>
+    <ul class="titulares">
+      {% for p in tit %}
+      <li><time datetime="{{ p.date | fechaIso }}">{{ p.date | fecha }}</time><a href="{{ p.url | url }}">{{ p.data.title }}</a></li>
+      {% endfor %}
+    </ul>{% endif %}
+    <p><a class="enlace-flecha" href="{{ '/noticias/' | url }}">Ver todas las noticias →</a></p>
+  </div>
+  <aside>
+    <h2 class="titulo-bloque">Secciones</h2>
+    <ul class="secciones">
+      {% for c in categorias.lista %}
+      <li><a href="{{ ('/categoria/' + c.slug + '/') | url }}"><strong>{{ c.nombre }}</strong><span>{{ c.descripcion }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>

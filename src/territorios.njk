@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Territorios
+permalink: /territorios/
+---
+<section class="wrap bloque">
+  <h1 class="titulo-pagina">Territorios</h1>
+  <p class="entradilla">CGT Riders se organiza en cada territorio. Encuentra tu contacto más cercano o escríbenos para montar una sección en tu ciudad.</p>
+  <ul class="secciones terr">
+    {% for t in territorios.lista %}
+    <li><a href="mailto:{{ t.contacto }}"><strong>{{ t.territorio }}</strong><span>{{ t.texto }}</span><span>{{ t.contacto }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <p><a class="boton" href="{{ '/contacto/' | url }}">Quiero organizar mi ciudad</a></p>
+</section>

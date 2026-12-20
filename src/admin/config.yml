@@ -1,0 +1,144 @@
+# Panel de edición (Sveltia CMS).
+backend:
+  name: github
+  repo: riderscgt/cgt-riders
+  branch: main
+
+locale: es
+publish_mode: simple
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: noticias
+    label: Noticias
+    label_singular: Noticia
+    folder: src/noticias
+    create: true
+    extension: md
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Fecha, name: date, widget: datetime }
+      - label: Categoría
+        name: categoria
+        widget: relation
+        collection: ajustes
+        file: categorias
+        search_fields: ["lista.*.nombre"]
+        value_field: "lista.*.slug"
+        display_fields: ["lista.*.nombre"]
+      - { label: Resumen (entradilla), name: resumen, widget: text, required: false }
+      - { label: Imagen principal, name: imagen, widget: image, required: false }
+      - { label: Autoría, name: autor, widget: string, required: false }
+      - { label: Noticia destacada en portada, name: destacada, widget: boolean, default: false }
+      - { label: Borrador (no publicar), name: borrador, widget: boolean, default: false }
+      - { label: Texto, name: body, widget: markdown }
+
+  - name: paginas
+    label: Páginas
+    files:
+      - label: Conoce tus derechos
+        name: derechos
+        file: src/derechos.md
+        fields:
+          - { label: Título, name: title, widget: string }
+          - { label: Texto, name: body, widget: markdown }
+      - label: Política de privacidad
+        name: privacidad
+        file: src/privacidad.md
+        fields:
+          - { label: Título, name: title, widget: string }
+          - { label: Texto, name: body, widget: markdown }
+
+  - name: ajustes
+    label: Ajustes de la web
+    files:
+      - label: Datos generales
+        name: site
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { label: Nombre, name: nombre, widget: string }
+          - { label: Lema, name: lema, widget: string }
+          - { label: Descripción, name: descripcion, widget: text }
+          - { label: "URL pública de la web", name: url, widget: string }
+          - { label: Color principal, name: color, widget: color }
+          - { label: Logo, name: logo, widget: image, required: false }
+          - { label: Correo de contacto/prensa, name: email, widget: string }
+          - { label: "Enlace del formulario (Formspree)", name: formulario, widget: string }
+          - { label: "Enlace al boletín (opcional)", name: boletin, widget: string, required: false }
+          - label: Redes sociales
+            name: redes
+            widget: list
+            fields:
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Enlace, name: url, widget: string }
+          - label: Bloques de llamada a la acción (portada)
+            name: cta
+            widget: list
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: string }
+              - { label: Botón, name: boton, widget: string }
+              - { label: Enlace, name: url, widget: string }
+      - label: Menú
+        name: menu
+        file: src/_data/menu.json
+        format: json
+        fields:
+          - label: Elementos
+            name: items
+            widget: list
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Enlace, name: url, widget: string }
+              - label: Submenú
+                name: subitems
+                widget: list
+                required: false
+                fields:
+                  - { label: Título, name: titulo, widget: string }
+                  - { label: Enlace, name: url, widget: string }
+      - label: Categorías de noticias
+        name: categorias
+        file: src/_data/categorias.json
+        format: json
+        fields:
+          - label: Categorías
+            name: lista
+            widget: list
+            fields:
+              - { label: "Identificador (sin espacios ni tildes)", name: slug, widget: string }
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Descripción, name: descripcion, widget: string }
+      - label: Página de afiliación
+        name: afiliacion
+        file: src/_data/afiliacion.json
+        format: json
+        fields:
+          - { label: Título, name: titulo, widget: string }
+          - { label: Introducción, name: intro, widget: text }
+          - { label: Cuota, name: cuota, widget: string }
+          - { label: Datos de pago, name: pago, widget: text }
+          - { label: "Enlace al programa (PDF, opcional)", name: programa_url, widget: string, required: false }
+          - label: Motivos para afiliarte
+            name: motivos
+            widget: list
+            fields:
+              - { label: Título, name: titulo, widget: string }
+              - { label: Texto, name: texto, widget: string }
+      - label: Territorios
+        name: territorios
+        file: src/_data/territorios.json
+        format: json
+        fields:
+          - label: Territorios
+            name: lista
+            widget: list
+            fields:
+              - { label: Territorio, name: territorio, widget: string }
+              - { label: Correo de contacto, name: contacto, widget: string }
+              - { label: Texto, name: texto, widget: string }

@@ -1,0 +1,22 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>{{ site.nombre | escape }}</title>
+  <link>{{ site.url }}{{ '/' | url }}</link>
+  <description>{{ site.descripcion | escape }}</description>
+  <language>es</language>
+  {%- for p in collections.noticias | primeros(30) %}
+  <item>
+    <title>{{ p.data.title | escape }}</title>
+    <link>{{ site.url }}{{ p.url | url }}</link>
+    <guid>{{ site.url }}{{ p.url | url }}</guid>
+    <pubDate>{{ p.date | fechaRss }}</pubDate>
+    <description>{{ p.data.resumen | escape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

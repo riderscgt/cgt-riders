@@ -1,0 +1,35 @@
+{
+  "items": [
+    { "titulo": "Inicio", "url": "/", "subitems": [] },
+    {
+      "titulo": "Afíliate",
+      "url": "/afiliate/",
+      "subitems": [
+        { "titulo": "Afíliate a CGT", "url": "/afiliate/" },
+        { "titulo": "Organiza tu ciudad", "url": "/territorios/" },
+        { "titulo": "Contacto", "url": "/contacto/" }
+      ]
+    },
+    {
+      "titulo": "Noticias",
+      "url": "/noticias/",
+      "subitems": [
+        { "titulo": "Todas las noticias", "url": "/noticias/" },
+        { "titulo": "Comunicados", "url": "/categoria/comunicados/" },
+        { "titulo": "Campañas y movilizaciones", "url": "/categoria/campanas/" },
+        { "titulo": "Juicios y sentencias", "url": "/categoria/juicios/" },
+        { "titulo": "Empresas y plataformas", "url": "/categoria/plataformas/" },
+        { "titulo": "Internacional", "url": "/categoria/internacional/" }
+      ]
+    },
+    {
+      "titulo": "Otros",
+      "url": "/conoce-tus-derechos/",
+      "subitems": [
+        { "titulo": "Conoce tus derechos", "url": "/conoce-tus-derechos/" },
+        { "titulo": "Territorios", "url": "/territorios/" },
+        { "titulo": "Crónicas y fotos", "url": "/categoria/cronicas/" }
+      ]
+    }
+  ]
+}

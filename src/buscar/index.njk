@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: Buscar
+permalink: /buscar/
+---
+<section class="wrap bloque estrecho">
+  <h1 class="titulo-pagina">Buscar</h1>
+  <link href="{{ '/pagefind/pagefind-ui.css' | url }}" rel="stylesheet">
+  <div id="busqueda"></div>
+  <noscript>La búsqueda necesita JavaScript.</noscript>
+  <script src="{{ '/pagefind/pagefind-ui.js' | url }}"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) new PagefindUI({
+        element: '#busqueda',
+        baseUrl: '{{ "/" | url }}',
+        showImages: false,
+        translations: { placeholder: 'Buscar noticias…', zero_results: 'Sin resultados para [SEARCH_TERM]' }
+      });
+    });
+  </script>
+</section>
