@@ -4,12 +4,12 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,12 +20,27 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Mover imágenes nuevas a imgBB
+        run: node scripts/subir-imagenes.mjs
+        env:
+          IMGBB_KEY: ${{ secrets.IMGBB_KEY }}
       - run: npm run build
         env:
           PATH_PREFIX: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Guardar en el repositorio las rutas actualizadas
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Imágenes movidas a imgBB"
+            git pull --rebase origin main
+            git push
+          fi
   deploy:
     needs: build
     runs-on: ubuntu-latest

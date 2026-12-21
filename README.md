@@ -30,5 +30,7 @@ Un dominio .org/.es cuesta unos 10 €/año (único coste posible). En *Settings
 - Para probar en local: `npm install` y `npm start`.
 - Una categoría nueva: *Ajustes → Categorías* y, si quieres, añádela al menú.
 
-## Fotos en imgBB (opcional)
-Hay una página `/subir/` que reduce la foto y la sube a imgBB. Necesita un servicio gratuito de Cloudflare que guarda tu clave en secreto. Guía en `worker/LEEME.md`.
+## Fotos en imgBB (automático)
+1. En GitHub: *Settings → Secrets and variables → Actions → New repository secret*. Nombre: `IMGBB_KEY`; valor: tu clave de imgBB.
+2. Sube las fotos desde el panel como siempre. Al publicar, la web las reduce, las sube a imgBB y sustituye el enlace sola (`scripts/subir-imagenes.mjs`).
+Sin el secreto, las fotos simplemente se quedan en el repositorio.
