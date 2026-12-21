@@ -1,17 +1,25 @@
 {
   "nombre": "CGT Riders",
-  "lema": "Sección estatal · Reparto y plataformas",
+  "lema": "Sección estatal",
   "descripcion": "Web de la sección estatal de CGT Riders: comunicados, campañas, juicios, derechos y cómo afiliarte.",
   "url": "https://riderscgt.github.io",
   "color": "#e30613",
   "logo": "/assets/img/logo.jpg",
-  "email": "prensa@ejemplo.org",
+  "email": "cgtriders1936@gmail.com",
   "formulario": "https://formspree.io/f/TU_ID",
   "boletin": "",
   "redes": [
     {
       "nombre": "X",
       "url": "https://x.com/cgt_delivery"
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/cgtriders/"
+    },
+    {
+      "nombre": "Canal de WhatsApp",
+      "url": "https://whatsapp.com/channel/0029VbBxyAAGpLHKLN2PBA1r"
     }
   ],
   "cta": [
