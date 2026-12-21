@@ -9,6 +9,17 @@ publish_mode: simple
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
 
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: uas68gph
+    api_key: "826248314219776"
+  default_transformations:
+    - - fetch_format: auto
+        quality: auto
+        width: 1600
+        crop: limit
+
 collections:
   - name: noticias
     label: Noticias
