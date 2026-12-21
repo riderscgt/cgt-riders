@@ -3,7 +3,7 @@ title: CGT convoca huelga estatal en todo el sector de delivery
 date: 2026-12-21T00:37:00
 categoria: campanas
 resumen: Desde la sección de CGT  en el sector rider hemos convocado huelga estatal para los días 25 de diciembre y 1 de enero, ampliándose hasta 9:00h del día siguiente.
-imagen: /assets/uploads/WhatsApp-Image-2026-12-17-at-23.15.52-ry03w5n3sjxi5duq93bzqlwg9aw4rc32j5yj54nb40 (1).jpeg
+imagen: https://i.ibb.co/zTdmgf4y/Whats-App-Image-2026-12-17-at-23-15-52-ry03w5n3sjxi5duq93bzqlwg9aw4rc32j5yj54nb40-1.jpg
 autor: CGT Riders
 destacada: true
 borrador: false

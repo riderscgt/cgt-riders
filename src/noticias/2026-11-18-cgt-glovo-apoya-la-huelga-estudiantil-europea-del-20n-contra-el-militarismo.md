@@ -3,7 +3,7 @@ title: CGT Glovo apoya la huelga estudiantil europea del 20N contra el militaris
 date: 2026-11-18T01:00:00
 categoria: comunicados
 resumen: La sección sindical de CGT en Glovo en el Estado español expresa su apoyo a la huelga estudiantil europea del viernes 20 de noviembre, impulsada en España por el Sindicato de Estudiantes.
-imagen: /assets/uploads/Post-de-Instagram-Carrusel-Creacion-de-Contenido-Moderno-Blanco-y-Violeta1-rwjk7hnxfz93o5vcb7dpuko7k6ensz5tk5wfey6m80.png
+imagen: https://i.ibb.co/bMsGKCq4/Post-de-Instagram-Carrusel-Creacion-de-Contenido-Moderno-Blanco-y-Violeta1-rwjk7hnxfz93o5vcb7dpuko7k.png
 autor: CGT Riders
 destacada: false
 borrador: false
