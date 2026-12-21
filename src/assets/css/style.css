@@ -138,3 +138,13 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
 .articulo figure{margin:14px 0 18px}
 .articulo .compartir{margin-top:6px;padding-top:12px}
 .articulo + .bloque{padding-top:28px}
+
+/* Artículo: titular más pequeño, foto alineada con el texto y márgenes aún más ajustados */
+.articulo{max-width:980px;padding:20px 10px 16px}
+.articulo h1{font-size:clamp(23px,3.6vw,32px);line-height:1.2;margin:0 0 .3em}
+.articulo .meta{margin:0 0 .3em}
+.articulo .entradilla{margin:0 0 .9em}
+.articulo figure{max-width:none;margin:10px 0 14px}
+.articulo figure img,.texto img{width:100%;max-width:100%}
+.articulo .compartir{margin-top:4px;padding-top:10px}
+.articulo + .bloque{padding-top:24px}
