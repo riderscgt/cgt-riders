@@ -1,5 +1,8 @@
 {
   "layout": "noticia.njk",
   "permalink": "/noticias/{{ page.fileSlug }}/",
-  "tags": []
+  "tags": [],
+  "eleventyComputed": {
+    "portada": "{{ imagen_externa or imagen }}"
+  }
 }

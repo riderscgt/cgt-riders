@@ -29,3 +29,6 @@ Un dominio .org/.es cuesta unos 10 €/año (único coste posible). En *Settings
 - Sin analítica ni cookies de seguimiento, por eso no hay banner de cookies. Revisa el texto de `privacidad` con vuestros servicios jurídicos.
 - Para probar en local: `npm install` y `npm start`.
 - Una categoría nueva: *Ajustes → Categorías* y, si quieres, añádela al menú.
+
+## Fotos en imgBB (opcional)
+Hay una página `/subir/` que reduce la foto y la sube a imgBB. Necesita un servicio gratuito de Cloudflare que guarda tu clave en secreto. Guía en `worker/LEEME.md`.

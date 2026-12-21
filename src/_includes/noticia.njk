@@ -8,7 +8,7 @@ layout: base.njk
     <h1 data-pagefind-meta="title">{{ title }}</h1>
     {% if resumen %}<p class="entradilla">{{ resumen }}</p>{% endif %}
   </header>
-  {% if imagen %}<figure><img src="{{ imagen | url }}" alt="{{ title }}"></figure>{% endif %}
+  {% if portada %}<figure><img src="{{ portada | url }}" alt="{{ title }}"></figure>{% endif %}
   <div class="texto">{{ content | safe }}</div>
   <p class="compartir">Compartir:
     <a href="https://t.me/share/url?url={{ (site.url + (page.url | url)) | urlencode }}&text={{ title | urlencode }}" rel="noopener">Telegram</a> ·

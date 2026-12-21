@@ -43,6 +43,7 @@ collections:
         display_fields: ["lista.*.nombre"]
       - { label: Resumen (entradilla), name: resumen, widget: text, required: false }
       - { label: Imagen principal, name: imagen, widget: image, required: false }
+      - { label: "Imagen externa (enlace de imgBB; tiene prioridad sobre la imagen principal)", name: imagen_externa, widget: string, required: false, hint: "Sube la foto en la página /subir/ y pega aquí el enlace." }
       - { label: Autoría, name: autor, widget: string, required: false }
       - { label: Noticia destacada en portada, name: destacada, widget: boolean, default: false }
       - { label: Borrador (no publicar), name: borrador, widget: boolean, default: false }
@@ -81,6 +82,7 @@ collections:
           - { label: Correo de contacto/prensa, name: email, widget: string }
           - { label: "Enlace del formulario (Formspree)", name: formulario, widget: string }
           - { label: "Enlace al boletín (opcional)", name: boletin, widget: string, required: false }
+          - { label: "Dirección del servicio de subida de fotos (la da Cloudflare)", name: subida_imagenes, widget: string, required: false }
           - label: Redes sociales
             name: redes
             widget: list

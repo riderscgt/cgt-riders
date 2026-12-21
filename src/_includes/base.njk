@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}{{ site.nombre }}</title>
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
   <meta name="description" content="{{ resumen or site.descripcion }}">
   <meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ title or site.nombre }}">
   <meta property="og:description" content="{{ resumen or site.descripcion }}">
-  {% set og = imagen or site.logo %}{% if og %}<meta property="og:image" content="{% if og.startsWith('http') %}{{ og }}{% else %}{{ site.url }}{{ og | url }}{% endif %}">{% endif %}
+  {% set og = portada or imagen or site.logo %}{% if og %}<meta property="og:image" content="{% if og.startsWith('http') %}{{ og }}{% else %}{{ site.url }}{{ og | url }}{% endif %}">{% endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.nombre }}" href="{{ '/feed.xml' | url }}">
   <link rel="icon" href="{% if site.logo %}{{ site.logo | url }}{% else %}{{ '/assets/favicon.svg' | url }}{% endif %}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">

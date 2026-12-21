@@ -10,7 +10,7 @@ title: ""
 <section class="hero">
   <div class="wrap hero-in">
     <a class="hero-img" href="{{ dest.url | url }}" tabindex="-1" aria-hidden="true">
-      {% if dest.data.imagen %}<img src="{{ dest.data.imagen | url }}" alt="">{% else %}<span class="sin-img grande">{{ cat.nombre }}</span>{% endif %}
+      {% if dest.data.portada %}<img src="{{ dest.data.portada | url }}" alt="">{% else %}<span class="sin-img grande">{{ cat.nombre }}</span>{% endif %}
     </a>
     <div class="hero-txt">
       <p class="meta">{% if cat %}<a class="etiqueta" href="{{ ('/categoria/' + cat.slug + '/') | url }}">{{ cat.nombre }}</a>{% endif %}<time datetime="{{ dest.date | fechaIso }}">{{ dest.date | fecha }}</time></p>
