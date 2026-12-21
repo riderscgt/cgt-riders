@@ -4,7 +4,7 @@ date: 2026-12-06T00:56:00
 categoria: comunicados
 resumen: Esta semana hemos conocido por numerosos medios de comunicación, con rabia e impotencia, el fallecimiento de cuatro jóvenes de entre 20 y 25 años en Sant Boi de Llobregat (Barcelona). Todos ellos eran repartidores de Glovo.
 imagen: /assets/uploads/CELIA-VINAS-7-rxezq2kcu9tmacmayy99fcer1aueg4mfdm9i9om58g.png
-autor: ''
+autor: CGT Riders
 destacada: false
 borrador: false
 ---
