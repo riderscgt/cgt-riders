@@ -2,13 +2,28 @@
   "titulo": "Afíliate a CGT Riders",
   "intro": "Rellena el formulario y te contactará la persona de tu territorio. También puedes escribirnos por X o por correo.",
   "cuota": "Consulta la cuota vigente con el sindicato de tu territorio.",
-  "pago": "Aquí puedes indicar el método de pago (domiciliación, transferencia o Bizum).",
+  "pago": "Recuerda que deberás abonar la cuota de afiliación en el sindicato de tu localidad.\n\nAl rellenar este formulario nos pondremos en contacto contigo para ayudarte a tramitar tu afiliación con el sindicato de la CGT en tu ciudad.",
   "programa_url": "",
   "motivos": [
-    { "titulo": "Defensa colectiva", "texto": "Solos frente a una plataforma no se gana; organizados, sí." },
-    { "titulo": "Asesoría jurídica", "texto": "Apoyo ante despidos, sanciones, desactivaciones y accidentes." },
-    { "titulo": "Contra el algoritmo y la precariedad", "texto": "Transparencia y condiciones dignas en el reparto." },
-    { "titulo": "Organización en tu ciudad", "texto": "Asambleas y contacto directo con otras personas repartidoras." },
-    { "titulo": "Solidaridad de clase", "texto": "Parte de una confederación sindical presente en todos los sectores." }
+    {
+      "titulo": "Defensa colectiva",
+      "texto": "Solos frente a una plataforma no se gana; organizados, sí."
+    },
+    {
+      "titulo": "Asesoría jurídica",
+      "texto": "Apoyo ante despidos, sanciones, desactivaciones y accidentes."
+    },
+    {
+      "titulo": "Contra el algoritmo y la precariedad",
+      "texto": "Transparencia y condiciones dignas en el reparto."
+    },
+    {
+      "titulo": "Organización en tu ciudad",
+      "texto": "Asambleas y contacto directo con otras personas repartidoras."
+    },
+    {
+      "titulo": "Solidaridad de clase",
+      "texto": "Parte de una confederación sindical presente en todos los sectores."
+    }
   ]
 }
