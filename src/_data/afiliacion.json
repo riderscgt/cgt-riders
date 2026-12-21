@@ -1,9 +1,9 @@
 {
   "titulo": "Afíliate a CGT Riders",
   "intro": "Rellena el formulario y te contactará la persona de tu territorio. También puedes escribirnos por X o por correo.",
-  "cuota": "Consulta la cuota vigente con el sindicato de tu territorio.",
-  "pago": "Recuerda que deberás abonar la cuota de afiliación en el sindicato de tu localidad.\n\nAl rellenar este formulario nos pondremos en contacto contigo para ayudarte a tramitar tu afiliación con el sindicato de la CGT en tu ciudad.",
-  "programa_url": "",
+  "cuota": "Recuerda que deberás abonar la cuota de afiliación en el sindicato de tu localidad.",
+  "pago": "Al rellenar este formulario nos pondremos en contacto contigo para ayudarte a tramitar tu afiliación con el sindicato de la CGT en tu ciudad.",
+  "programa_url": "https://cgt.es/wp-content/uploads/2008/04/Estatutos-CGTactualizados-XIX-congreso-1.pdf",
   "motivos": [
     {
       "titulo": "Defensa colectiva",
