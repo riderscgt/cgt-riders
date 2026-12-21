@@ -9,8 +9,6 @@ destacada: false
 borrador: false
 ---
 
-Esta semana hemos conocido por numerosos medios de comunicación, con rabia e impotencia, el fallecimiento de cuatro jóvenes de entre 20 y 25 años en Sant Boi de Llobregat (Barcelona). Todos ellos eran repartidores de Glovo.
-
 Los jóvenes murieron en un incendio que, según las informaciones publicadas, se originó en las baterías de sus patinetes. En el domicilio vivían doce personas. Cuatro personas murieron y diecisiete resultaron heridas de distinta consideración.
 
 **Trabajadores explotados, con salarios de miseria, hacinados en un piso y con vehículos que ponen día tras día su vida en peligro**
