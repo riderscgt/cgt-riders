@@ -9,6 +9,18 @@ publish_mode: simple
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
 
+# Las fotos se reducen en el navegador ANTES de llegar a GitHub:
+# WebP con buena calidad y 1920 px como máximo (las más pequeñas no se tocan).
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1920
+          height: 1920
+
 collections:
   - name: noticias
     label: Noticias

@@ -11,6 +11,7 @@ const CARPETA = "src/assets/uploads";
 const EXT_IMG = /\.(jpe?g|png|webp|gif)$/i;
 const EXT_TEXTO = /\.(md|njk|json|yml|yaml|html|css)$/i;
 const MAX_BYTES = 32 * 1024 * 1024; // límite de imgBB
+const LADO_MAX = 1920;
 
 if (!CLAVE) {
   console.log("IMGBB_KEY no está configurada: las imágenes se quedan en el repositorio.");
@@ -30,10 +31,15 @@ function listar(dir, salida = []) {
 async function optimizar(buf, nombre) {
   if (/\.gif$/i.test(nombre)) return buf; // se respetan los GIF animados
   try {
-    const img = sharp(buf).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true });
+    const base = sharp(buf);
+    const meta = await base.metadata();
+    const cabe = meta.width <= LADO_MAX && meta.height <= LADO_MAX;
+    // Si ya viene reducida por el panel, se sube tal cual (sin comprimir dos veces)
+    if (cabe && buf.length < 2 * 1024 * 1024) return buf;
+    const img = base.rotate().resize({ width: LADO_MAX, height: LADO_MAX, fit: "inside", withoutEnlargement: true });
     if (/\.png$/i.test(nombre)) return await img.png({ compressionLevel: 9 }).toBuffer();
     if (/\.webp$/i.test(nombre)) return await img.webp({ quality: 85 }).toBuffer();
-    return await img.jpeg({ quality: 85 }).toBuffer();
+    return await img.jpeg({ quality: 88 }).toBuffer();
   } catch { return buf; }
 }
 
