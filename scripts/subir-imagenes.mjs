@@ -56,6 +56,9 @@ async function subir(buf, nombre) {
 const textos = listar("src");
 const imagenes = fs.readdirSync(CARPETA).filter((n) => EXT_IMG.test(n));
 let movidas = 0;
+const REGISTRO = "src/_data/fotos.json";
+const registro = fs.existsSync(REGISTRO) ? JSON.parse(fs.readFileSync(REGISTRO, "utf8")) : [];
+const largoInicial = registro.length;
 
 for (const nombre of imagenes) {
   const variantes = [...new Set([
@@ -67,7 +70,7 @@ for (const nombre of imagenes) {
     const c = fs.readFileSync(t, "utf8");
     return variantes.some((v) => c.includes(v));
   });
-  if (!usadoEn.length) continue; // aún no se usa en ninguna página: se deja
+  // Las fotos sin usar también salen de GitHub: se anotan en src/_data/fotos.json
   const origen = path.join(CARPETA, nombre);
   const datos = fs.readFileSync(origen);
   const buf = await optimizar(datos, nombre);
@@ -75,6 +78,7 @@ for (const nombre of imagenes) {
   console.log(`Subiendo ${nombre} (${Math.round(buf.length / 1024)} KB)…`);
   const url = await subir(buf, nombre);
   if (!url) { console.log(`  No se pudo subir ${nombre}; se deja en el repositorio.`); continue; }
+  if (!usadoEn.length) registro.push({ archivo: nombre, url, fecha: new Date().toISOString().slice(0, 10) });
   for (const t of usadoEn) {
     let c = fs.readFileSync(t, "utf8");
     for (const v of variantes) c = c.split(v).join(url);
@@ -84,4 +88,5 @@ for (const nombre of imagenes) {
   movidas++;
   console.log(`  OK → ${url}`);
 }
+if (registro.length > largoInicial) fs.writeFileSync(REGISTRO, JSON.stringify(registro, null, 2) + "\n");
 console.log(`Imágenes movidas a imgBB: ${movidas}`);

@@ -33,4 +33,4 @@ Un dominio .org/.es cuesta unos 10 €/año (único coste posible). En *Settings
 ## Fotos en imgBB (automático)
 1. En GitHub: *Settings → Secrets and variables → Actions → New repository secret*. Nombre: `IMGBB_KEY`; valor: tu clave de imgBB.
 2. Sube las fotos desde el panel como siempre. Al publicar, la web las reduce, las sube a imgBB y sustituye el enlace sola (`scripts/subir-imagenes.mjs`).
-Sin el secreto, las fotos simplemente se quedan en el repositorio.
+Todas las fotos salen del repositorio; las que no se usan en ninguna noticia se anotan en `src/_data/fotos.json`. Sin el secreto, las fotos se quedan en el repositorio.
