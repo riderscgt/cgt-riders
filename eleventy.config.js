@@ -3,6 +3,12 @@ import fs from "node:fs";
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");
+  // Tipografía Montserrat alojada en la propia web (licencia libre OFL, sin Google Fonts)
+  const fuente = "node_modules/@fontsource-variable/montserrat/files/";
+  eleventyConfig.addPassthroughCopy({
+    [fuente + "montserrat-latin-wght-normal.woff2"]: "assets/fonts/montserrat-latin.woff2",
+    [fuente + "montserrat-latin-ext-wght-normal.woff2"]: "assets/fonts/montserrat-latin-ext.woff2",
+  });
 
   const leerCategorias = () =>
     JSON.parse(fs.readFileSync("src/_data/categorias.json", "utf8")).lista;

@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
+    "@fontsource-variable/montserrat": "^5.3.1",
     "pagefind": "^1.0.0",
     "sharp": "^0.35.6"
   }
