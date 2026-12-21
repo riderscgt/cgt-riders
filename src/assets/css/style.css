@@ -84,14 +84,14 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
 .paginacion a{font-weight:800;color:var(--primario);text-decoration:none}
 
 /* Artículo */
-.articulo{max-width:940px;padding-top:44px;padding-bottom:30px}
+.articulo{max-width:940px;padding:44px 14px 30px}
 .articulo h1{font-size:clamp(30px,5vw,46px);font-weight:900}
 .articulo figure{margin:24px 0;max-width:760px}.articulo figure img{border-radius:var(--radio);width:100%}
-.texto{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.8;color:#333;font-weight:400;text-align:left}
-.texto p{margin:0 0 2.2em}
+.texto{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16.5px;line-height:1.65;color:#333;font-weight:400;text-align:left}
+.texto p{margin:0 0 1.6em}
 .texto h2,.texto h3{font-weight:700;line-height:1.3;margin:2em 0 .8em;color:var(--tinta)}
 .texto h2{font-size:1.45em}.texto h3{font-size:1.2em}
-.texto ul,.texto ol{margin:0 0 2.2em;padding-left:1.4em}.texto li{margin-bottom:.6em}
+.texto ul,.texto ol{margin:0 0 1.6em;padding-left:1.4em}.texto li{margin-bottom:.6em}
 .texto a{color:var(--primario);text-underline-offset:3px}
 .texto strong{font-weight:700}.texto img{border-radius:var(--radio);margin:1em 0;max-width:min(100%,760px)}
 .texto blockquote{margin:1.4em 0;padding:4px 20px;border-left:5px solid var(--primario);color:var(--gris)}
