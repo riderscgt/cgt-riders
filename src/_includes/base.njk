@@ -12,7 +12,7 @@
   {% set og = portada or imagen or site.logo %}{% if og %}<meta property="og:image" content="{% if og.startsWith('http') %}{{ og }}{% else %}{{ site.url }}{{ og | url }}{% endif %}">{% endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.nombre }}" href="{{ '/feed.xml' | url }}">
   <link rel="icon" href="{% if site.logo %}{{ site.logo | url }}{% else %}{{ '/assets/favicon.svg' | url }}{% endif %}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}?v={{ build }}">
   <style>:root{--primario:{{ site.color }}}</style>
 </head>
 <body>
