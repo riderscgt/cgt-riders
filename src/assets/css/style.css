@@ -129,3 +129,12 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
   .barra .redes{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Artículo: espacios más ajustados en todos sus elementos */
+.articulo{padding:26px 14px 22px}
+.articulo .meta{margin:0 0 .4em}
+.articulo h1{margin:0 0 .35em}
+.articulo .entradilla{font-size:17px;line-height:1.55;margin:0 0 1em}
+.articulo figure{margin:14px 0 18px}
+.articulo .compartir{margin-top:6px;padding-top:12px}
+.articulo + .bloque{padding-top:28px}
