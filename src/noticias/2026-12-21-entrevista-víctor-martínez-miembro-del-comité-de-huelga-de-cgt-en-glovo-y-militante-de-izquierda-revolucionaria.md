@@ -2,7 +2,7 @@
 title: ENTREVISTA | Víctor Martínez, miembro del comité de huelga de CGT en Glovo y militante de Izquierda Revolucionaria
 date: 2026-12-22T00:02:00
 categoria: comunicados
-resumen: A continuación reproducimos la entrevista del Sindicato de Estudiantes e Izquierda Revolucionaria a nuestro compañero Víctor Martínez
+resumen: A continuación reproducimos la entrevista del Sindicato de Estudiantes e Izquierda Revolucionaria a nuestro compañero Víctor Martínez.
 imagen: https://i.ibb.co/cVktJNm/Imagen-Art-culo-Web-2.webp
 autor: CGT
 destacada: false
