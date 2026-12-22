@@ -48,3 +48,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  avisar:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Avisar a los buscadores de los artículos nuevos
+        run: |
+          sleep 20
+          node scripts/avisar-buscadores.mjs
+        env:
+          ANTES: ${{ github.event.before }}
