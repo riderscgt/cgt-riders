@@ -165,14 +165,20 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
 
 /* Portada: 1 destacada + 5 noticias + secciones en el sexto hueco */
 .rejilla-portada{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tarjeta-secciones{background:var(--suave);border-left:5px solid var(--primario);border-radius:0 var(--radio) var(--radio) 0;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
-.tarjeta-secciones h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--primario);font-weight:800;margin:0 0 12px}
-.tarjeta-secciones ul{list-style:none;margin:0;padding:0}
-.tarjeta-secciones li{border-bottom:1px solid var(--linea)}
+.tarjeta-secciones{background:var(--tinta);color:#fff;border-radius:var(--radio);padding:26px 26px 18px;display:flex;flex-direction:column;border-top:5px solid var(--primario)}
+.tarjeta-secciones h3{font-size:26px;letter-spacing:-.01em;text-transform:none;color:#fff;font-weight:900;margin:0 0 6px}
+.tarjeta-secciones h3::after{content:"Elige un tema";display:block;font-size:13px;font-weight:500;color:#a9a9b5;margin-top:4px;letter-spacing:0}
+.tarjeta-secciones ul{list-style:none;margin:14px 0 0;padding:0}
+.tarjeta-secciones li{border-bottom:1px solid #2e2e38}
 .tarjeta-secciones li:last-child{border-bottom:0}
-.tarjeta-secciones a{display:block;padding:9px 0;font-weight:700;text-decoration:none}
-.tarjeta-secciones a:hover{color:var(--primario)}
+.tarjeta-secciones a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-weight:700;font-size:16px;text-decoration:none;color:#fff;transition:color .15s,padding-left .15s}
+.tarjeta-secciones a::after{content:"→";color:var(--primario);font-weight:800;transition:transform .15s}
+.tarjeta-secciones a:hover{color:#fff;padding-left:6px}
+.tarjeta-secciones a:hover::after{transform:translateX(4px)}
 .ver-todas{margin:34px 0 0}
 @media(max-width:960px){.rejilla-portada{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.rejilla-portada{grid-template-columns:minmax(0,1fr)}}
 .boton.oscuro{background:var(--tinta,#17181c)}
+.tarjeta-secciones ul{flex:1;display:flex;flex-direction:column}
+.tarjeta-secciones li{flex:1;display:flex}
+.tarjeta-secciones li a{flex:1}
