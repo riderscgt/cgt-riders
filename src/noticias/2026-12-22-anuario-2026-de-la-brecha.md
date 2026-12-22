@@ -1,6 +1,6 @@
 ---
 title: Anuario 2026 de La Brecha
-date: 2026-12-22T04:05:00
+date: 2026-11-19T04:05:00
 categoria: comunicados
 resumen: A lo largo de este año hemos analizado la evolución de los salarios, las estrategias de las grandes empresas, las nuevas formas de explotación vinculadas al capitalismo de plataformas o los efectos de la emergencia climática sobre las condiciones de trabajo.
 imagen: https://i.ibb.co/chwgZzBL/photo-5857370149843833112-y.webp
