@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ site.nombre }}</title>
+  <title>{% if title %}{{ title }} · {{ site.nombre }}{% else %}{{ site.titulo or site.nombre }}{% endif %}</title>
   {% if noindex %}<meta name="robots" content="noindex">{% endif %}
   <meta name="description" content="{{ resumen or site.descripcion }}">
   <meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{{ title or site.nombre }}">
+  <meta property="og:title" content="{{ title or site.titulo or site.nombre }}">
   <meta property="og:description" content="{{ resumen or site.descripcion }}">
   {% set og = portada or imagen or site.logo %}{% set ogUrl = (og if og.startsWith('http') else (site.url + (og | url))) %}
   <meta property="og:site_name" content="{{ site.nombre }}">
@@ -16,7 +16,7 @@
   {% if og %}<meta property="og:image" content="{{ ogUrl }}">{% endif %}
   {% set conFoto = (portada or imagen) %}
   <meta name="twitter:card" content="{{ 'summary_large_image' if conFoto else 'summary' }}">
-  <meta name="twitter:title" content="{{ title or site.nombre }}">
+  <meta name="twitter:title" content="{{ title or site.titulo or site.nombre }}">
   <meta name="twitter:description" content="{{ resumen or site.descripcion }}">
   {% if og %}<meta name="twitter:image" content="{{ ogUrl }}">{% endif %}
   {% if categoria %}{% set imgLd = portada or imagen or site.logo %}{% set imgUrl = imgLd if imgLd.startsWith('http') else (site.url + (imgLd | url)) %}{% set artLd = {
@@ -33,7 +33,12 @@
     "publisher": { "@type": "Organization", "name": site.nombre, "url": site.url + "/", "logo": { "@type": "ImageObject", "url": site.url + (site.logo | url) } }
   } %}<script type="application/ld+json">{{ artLd | dump | replace("<", "\\u003c") | safe }}</script>{% endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.nombre }}" href="{{ '/feed.xml' | url }}">
-  <link rel="icon" href="{% if site.logo %}{{ site.logo | url }}{% else %}{{ '/assets/favicon.svg' | url }}{% endif %}">
+  <link rel="icon" href="{{ '/favicon.ico' | url }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/img/icono-48.png' | url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/icono-192.png' | url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | url }}">
+  {% if page.url == '/' %}<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebSite", "name": site.nombre, "alternateName": ["CGT Riders", "CGT Riders sección estatal", "cgtriders.net"], "url": site.url + "/" } | dump | safe }}</script>
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "Organization", "name": site.nombre, "url": site.url + "/", "logo": site.url + "/assets/img/icono-512.png", "sameAs": ["https://x.com/cgt_delivery", "https://www.instagram.com/cgtriders/"] } | dump | safe }}</script>{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}?v={{ build }}">
   <style>:root{--primario:{{ site.color }}}</style>
 </head>

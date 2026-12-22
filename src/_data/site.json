@@ -1,7 +1,7 @@
 {
   "nombre": "CGT Riders",
   "lema": "Sección estatal",
-  "descripcion": "Web de la sección estatal de CGT Riders: comunicados, campañas, juicios, derechos y cómo afiliarte.",
+  "descripcion": "CGT Riders, sección estatal de CGT para riders y repartidores: comunicados, campañas, juicios, derechos laborales y cómo afiliarte.",
   "url": "https://www.cgtriders.net",
   "color": "#e30613",
   "logo": "/assets/img/logo.jpg",
@@ -41,5 +41,6 @@
       "boton": "Ver territorios",
       "url": "/territorios/"
     }
-  ]
+  ],
+  "titulo": "CGT Riders · Sindicato de riders y repartidores"
 }

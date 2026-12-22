@@ -3,6 +3,7 @@ import fs from "node:fs";
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.addPassthroughCopy({ "src/assets/img/favicon.ico": "favicon.ico" });
   // Tipografía Montserrat alojada en la propia web (licencia libre OFL, sin Google Fonts)
   const fuente = "node_modules/@fontsource-variable/montserrat/files/";
   eleventyConfig.addPassthroughCopy({
