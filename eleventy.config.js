@@ -38,6 +38,7 @@ export default function (eleventyConfig) {
     day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid",
   });
   eleventyConfig.addFilter("fecha", (d) => fmt.format(new Date(d)));
+  eleventyConfig.addFilter("urlEnc", (u) => encodeURI(u));
   eleventyConfig.addFilter("fechaIso", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("fechaRss", (d) => new Date(d).toUTCString());
   eleventyConfig.addFilter("primeros", (arr, n) => (arr || []).slice(0, n));

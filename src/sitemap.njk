@@ -1,0 +1,26 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}
+{%- set u = p.url %}
+{%- if u and u != "/404.html" and u != "/buscar/" and not p.data.borrador and not p.data.noindex and ".xml" not in u and ".txt" not in u and "/admin/" not in u %}
+  <url>
+    <loc>{{ site.url }}{{ u | url | urlEnc }}</loc>
+    {%- if "/noticias/" in u and u != "/noticias/" and "/pagina" not in u %}
+    <lastmod>{{ p.date | fechaIso }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endif %}
+{%- endfor %}
+  <url>
+    <loc>{{ site.url }}{{ '/noticias/' | url }}</loc>
+  </url>
+{%- for c in collections.porCategoria %}{% if c.posts.length %}
+  <url>
+    <loc>{{ site.url }}{{ ('/categoria/' + c.slug + '/') | url | urlEnc }}</loc>
+  </url>
+{%- endif %}{% endfor %}
+</urlset>
