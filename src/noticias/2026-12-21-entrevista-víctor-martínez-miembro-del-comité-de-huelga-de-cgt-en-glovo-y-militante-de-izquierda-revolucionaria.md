@@ -5,7 +5,7 @@ categoria: comunicados
 resumen: A continuación reproducimos la entrevista del Sindicato de Estudiantes e Izquierda Revolucionaria a nuestro compañero Víctor Martínez
 imagen: https://i.ibb.co/cVktJNm/Imagen-Art-culo-Web-2.webp
 autor: CGT
-destacada: true
+destacada: false
 borrador: false
 ---
 
