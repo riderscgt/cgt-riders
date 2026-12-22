@@ -9,7 +9,16 @@
   <meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ title or site.nombre }}">
   <meta property="og:description" content="{{ resumen or site.descripcion }}">
-  {% set og = portada or imagen or site.logo %}{% if og %}<meta property="og:image" content="{% if og.startsWith('http') %}{{ og }}{% else %}{{ site.url }}{{ og | url }}{% endif %}">{% endif %}
+  {% set og = portada or imagen or site.logo %}{% set ogUrl = (og if og.startsWith('http') else (site.url + (og | url))) %}
+  <meta property="og:site_name" content="{{ site.nombre }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | url | urlEnc }}">
+  <meta property="og:locale" content="es_ES">
+  {% if og %}<meta property="og:image" content="{{ ogUrl }}">{% endif %}
+  {% set conFoto = (portada or imagen) %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if conFoto else 'summary' }}">
+  <meta name="twitter:title" content="{{ title or site.nombre }}">
+  <meta name="twitter:description" content="{{ resumen or site.descripcion }}">
+  {% if og %}<meta name="twitter:image" content="{{ ogUrl }}">{% endif %}
   {% if categoria %}{% set imgLd = portada or imagen or site.logo %}{% set imgUrl = imgLd if imgLd.startsWith('http') else (site.url + (imgLd | url)) %}{% set artLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
