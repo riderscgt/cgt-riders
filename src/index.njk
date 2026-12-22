@@ -36,28 +36,16 @@ title: ""
 
 <section class="wrap bloque">
   <h2 class="titulo-bloque">Últimas noticias</h2>
-  <div class="rejilla">
-    {% for p in resto | primeros(6) %}{% include "tarjeta.njk" %}{% endfor %}
+  <div class="rejilla rejilla-portada">
+    {% for p in resto | primeros(5) %}{% include "tarjeta.njk" %}{% endfor %}
+    <nav class="tarjeta-secciones" aria-label="Secciones">
+      <h3>Secciones</h3>
+      <ul>
+        {% for c in categorias.lista %}
+        <li><a href="{{ ('/categoria/' + c.slug + '/') | url }}">{{ c.nombre }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
   </div>
-</section>
-
-<section class="wrap bloque dos-col">
-  <div>
-    {% set tit = resto | saltar(6) | primeros(8) %}
-    {% if tit.length %}<h2 class="titulo-bloque">Titulares</h2>
-    <ul class="titulares">
-      {% for p in tit %}
-      <li><time datetime="{{ p.date | fechaIso }}">{{ p.date | fecha }}</time><a href="{{ p.url | url }}">{{ p.data.title }}</a></li>
-      {% endfor %}
-    </ul>{% endif %}
-    <p><a class="enlace-flecha" href="{{ '/noticias/' | url }}">Ver todas las noticias →</a></p>
-  </div>
-  <aside>
-    <h2 class="titulo-bloque">Secciones</h2>
-    <ul class="secciones">
-      {% for c in categorias.lista %}
-      <li><a href="{{ ('/categoria/' + c.slug + '/') | url }}"><strong>{{ c.nombre }}</strong><span>{{ c.descripcion }}</span></a></li>
-      {% endfor %}
-    </ul>
-  </aside>
+  <p class="ver-todas"><a class="boton oscuro" href="{{ '/noticias/' | url }}">Ver todas las noticias →</a></p>
 </section>
