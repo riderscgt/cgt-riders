@@ -3,8 +3,49 @@ layout: pagina.njk
 title: Política de privacidad
 permalink: /privacidad/
 ---
-**Texto de ejemplo: sustitúyelo por el aviso legal real de tu organización.**
+*Última actualización: 22 de diciembre de 2026.*
 
-Los datos enviados mediante los formularios de esta web se utilizan únicamente para gestionar tu solicitud (afiliación, contacto o suscripción). Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo al correo de contacto.
+## Quiénes somos y cómo contactarnos
 
-Esta web no utiliza cookies de seguimiento ni herramientas de analítica de terceros.
+Esta web es la de **CGT Riders, sección estatal**. Por ahora no tenemos una entidad jurídica propia constituida para esta sección, por lo que el único dato de contacto para cualquier asunto relacionado con tus datos personales es el correo electrónico **cgtriders1936@gmail.com**.
+
+## Qué datos tratamos y para qué
+
+**Formulario de contacto.** Si nos escribes, usamos tu nombre, tu correo electrónico y el contenido de tu mensaje para responderte. La base que lo permite es tu consentimiento, que nos das al enviar el formulario.
+
+**Formulario de afiliación.** Si rellenas el formulario de afiliación, tratamos tu nombre y apellidos, correo electrónico, teléfono, provincia, localidad, código postal y la empresa o plataforma en la que trabajas. Los usamos para gestionar tu solicitud de afiliación y ponernos en contacto contigo. Querer afiliarte a un sindicato es un dato que revela una afiliación sindical, que la ley considera una categoría especial de datos; por eso solo lo tratamos con tu consentimiento expreso, que nos das al marcar la casilla y enviar el formulario.
+
+**Novedades por correo.** Solo si marcas la casilla correspondiente, usamos tu correo para enviarte noticias y novedades de la sección. Puedes retirar este permiso cuando quieras.
+
+No usamos tus datos para tomar decisiones automatizadas ni para elaborar perfiles, y no los vendemos.
+
+## Cuánto tiempo los conservamos
+
+Conservamos los datos mientras sean necesarios para gestionar tu solicitud o tu consulta y, después, solo durante el tiempo que exija la ley. Si retiras tu consentimiento o pides que los borremos, los eliminaremos, salvo que haya una obligación legal de guardarlos.
+
+## Quién más interviene
+
+Para que la web funcione usamos servicios de terceros que pueden recibir datos tuyos, algunos con servidores fuera de la Unión Europea, en particular en Estados Unidos:
+
+- **GitHub Pages** aloja la web. Como cualquier servidor, puede registrar datos técnicos de tu visita, como tu dirección IP.
+- **Formspree** recibe y nos reenvía por correo lo que escribes en los formularios.
+- **imgBB** aloja las fotografías de los artículos. Al cargarlas, tu navegador se conecta con sus servidores y les muestra tu dirección IP.
+- **Gmail** (Google) es el servicio de correo con el que recibimos y respondemos los mensajes.
+
+No cedemos tus datos a nadie más, salvo que una ley nos obligue.
+
+## Cookies y contenido de redes sociales
+
+Esta web **no utiliza cookies propias ni de analítica o publicidad**, y no usamos herramientas de seguimiento.
+
+Algunos artículos incluyen publicaciones de **X (Twitter)** o **Instagram**. Esas publicaciones **no se cargan por defecto**: antes te avisamos y solo se cargan si pulsas el botón correspondiente. Al hacerlo, esas plataformas pueden instalar sus propias cookies y recoger datos sobre ti, según sus políticas de privacidad. Si pulsas "Cargar contenido", recordamos tu elección en tu navegador para no volver a preguntártelo; esa información no sale de tu dispositivo.
+
+## Tus derechos
+
+Puedes pedirnos en cualquier momento el **acceso**, la **rectificación** o la **supresión** de tus datos, y también la **limitación** de su tratamiento, la **oposición** a él y la **portabilidad**. También puedes **retirar tu consentimiento** cuando quieras, sin que eso afecte a lo que hicimos antes de retirarlo.
+
+Para ejercer cualquier derecho, escribe a **cgtriders1936@gmail.com** indicando qué quieres pedir. Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la **Agencia Española de Protección de Datos** (www.aepd.es).
+
+## Cambios en esta política
+
+Si cambiamos algo importante, actualizaremos esta página y la fecha de arriba.

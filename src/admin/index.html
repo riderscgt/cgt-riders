@@ -9,5 +9,17 @@
 </head>
 <body>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    // Bloque "Insertar publicación": pega el código de inserción de X, Instagram, YouTube...
+    CMS.registerEditorComponent({
+      id: "embed",
+      label: "Insertar publicación (X, Instagram…)",
+      fields: [{ name: "codigo", label: "Código para insertar (el que da X o Instagram)", widget: "text" }],
+      pattern: /^<!--embed-->\n([\s\S]*?)\n<!--\/embed-->$/,
+      fromBlock: function (m) { return { codigo: m[1] }; },
+      toBlock: function (o) { return "<!--embed-->\n" + String(o.codigo || "").trim().replace(/\n\s*\n/g, "\n") + "\n<!--/embed-->"; },
+      toPreview: function (o) { return o.codigo; }
+    });
+  </script>
 </body>
 </html>

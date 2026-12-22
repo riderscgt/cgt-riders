@@ -11,6 +11,15 @@ export default function (eleventyConfig) {
     [fuente + "montserrat-latin-ext-wght-normal.woff2"]: "assets/fonts/montserrat-latin-ext.woff2",
   });
 
+  // Los scripts de X e Instagram pegados en un artículo se quitan: se cargan solo si el lector lo acepta
+  eleventyConfig.addTransform("sinScriptsDeRedes", (contenido, ruta) => {
+    if (!ruta || !ruta.endsWith(".html")) return contenido;
+    return contenido.replace(
+      /<script\b[^>]*\bsrc=["'][^"']*(platform\.twitter\.com|platform\.x\.com|instagram\.com\/embed\.js|platform\.instagram\.com)[^"']*["'][^>]*>\s*<\/script>/gi,
+      ""
+    );
+  });
+
   const leerCategorias = () =>
     JSON.parse(fs.readFileSync("src/_data/categorias.json", "utf8")).lista;
 

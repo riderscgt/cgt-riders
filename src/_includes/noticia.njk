@@ -16,6 +16,7 @@ layout: base.njk
     <a href="https://x.com/intent/post?url={{ (site.url + (page.url | url)) | urlencode }}&text={{ title | urlencode }}" rel="noopener">X</a>
   </p>
 </article>
+<script src="{{ '/assets/js/embeds.js' | url }}?v={{ build }}" defer></script>
 
 {% set rel = collections.noticias | relacionadas(categoria, page.url) %}
 {% if rel.length %}
