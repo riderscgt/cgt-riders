@@ -1,7 +1,7 @@
 // Avisa a los buscadores (IndexNow: Bing, Yandex, Seznam, Naver...) de los artículos
 // nuevos o modificados en este despliegue. Google se entera por el sitemap.xml.
 import { execSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const HOST = "www.cgtriders.net";
 const key = readFileSync("src/indexnow-key.njk", "utf8").match(/permalink: \/([a-f0-9]+)\.txt/)?.[1];
@@ -10,7 +10,9 @@ if (!key) { console.log("Sin clave IndexNow; nada que hacer."); process.exit(0);
 const antes = process.env.ANTES;
 const vacio = !antes || /^0+$/.test(antes);
 let cambios = [];
-try {
+if (process.env.TODOS === "1") {
+  cambios = readdirSync("src/noticias").filter((f) => f.endsWith(".md")).map((f) => `src/noticias/${f}`);
+} else try {
   const rango = vacio ? "HEAD~1 HEAD" : `${antes} HEAD`;
   cambios = execSync(`git diff --name-only --diff-filter=AM ${rango} -- src/noticias`, { encoding: "utf8" })
     .split("\n").filter((f) => f.endsWith(".md"));

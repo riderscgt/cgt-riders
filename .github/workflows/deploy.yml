@@ -26,6 +26,7 @@ jobs:
         run: node scripts/una-portada.mjs
         env:
           ANTES: ${{ github.event.before }}
+          TODOS: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
       - name: Mover imágenes nuevas a imgBB
         run: node scripts/subir-imagenes.mjs
         env:
@@ -71,3 +72,4 @@ jobs:
           node scripts/avisar-buscadores.mjs
         env:
           ANTES: ${{ github.event.before }}
+          TODOS: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
