@@ -11,10 +11,13 @@ const antes = process.env.ANTES;
 const vacio = !antes || /^0+$/.test(antes);
 let cambios = [];
 if (process.env.TODOS === "1") {
-  cambios = readdirSync("src/noticias").filter((f) => f.endsWith(".md")).map((f) => `src/noticias/${f}`);
+  cambios = [
+    ...readdirSync("src/noticias").filter((f) => f.endsWith(".md")).map((f) => `src/noticias/${f}`),
+    ...readdirSync("src").filter((f) => f.endsWith(".md")).map((f) => `src/${f}`),
+  ];
 } else try {
   const rango = vacio ? "HEAD~1 HEAD" : `${antes} HEAD`;
-  cambios = execSync(`git diff --name-only --diff-filter=AM ${rango} -- src/noticias`, { encoding: "utf8" })
+  cambios = execSync(`git diff --name-only --diff-filter=AM ${rango} -- src/noticias src/*.md`, { encoding: "utf8" })
     .split("\n").filter((f) => f.endsWith(".md"));
 } catch { console.log("No se pudo calcular el rango de cambios; solo se avisa de portada."); }
 
@@ -23,6 +26,8 @@ for (const f of cambios) {
   if (!existsSync(f)) continue;
   const fm = readFileSync(f, "utf8").split("---")[1] || "";
   if (/^borrador:\s*true/m.test(fm)) continue;
+  const perma = fm.match(/^permalink:\s*(\S+)/m)?.[1];
+  if (!f.startsWith("src/noticias/")) { if (perma && !/\.\w+$/.test(perma)) urls.add(`https://${HOST}${encodeURI(perma)}`); continue; }
   const slug = f.split("/").pop().replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
   urls.add(`https://${HOST}/noticias/${encodeURI(slug)}/`);
 }
