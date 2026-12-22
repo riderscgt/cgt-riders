@@ -2,14 +2,14 @@
 title: ENTREVISTA | Víctor Martínez, miembro del comité de huelga de CGT en Glovo y militante de Izquierda Revolucionaria
 date: 2026-12-22T00:02:00
 categoria: comunicados
-resumen: Para hablar de ellos, entrevistamos a nuestro compañero Víctor Martínez, miembro del comité de huelga de CGT en Glovo y militante de Izquierda Revolucionaria y del Sindicato de Estudiantes.
+resumen: A continuación reproducimos la entrevista del Sindicato de Estudiantes e Izquierda Revolucionaria a nuestro compañero Víctor Martínez
 imagen: https://i.ibb.co/cVktJNm/Imagen-Art-culo-Web-2.webp
 autor: CGT
-destacada: false
+destacada: true
 borrador: false
 ---
 
-_A continuación reproducimos la entrevista del Sindicato de Estudiantes e Izquierda Revolucionaria a nuestro compañero Víctor Martínez - Puede_ _[leer aquí la entrevista en la web del Sindicato de Estudiantes.](https://sindicatodeestudiantes.net/index.php/noticias/obreros-y-estudiantes-unidos-y-adelante/entrevista-a-victor-martinez-miembro-del-comite-de-huelga-de-cgt-en-glovo-y-militante-de-izquierda-revolucionaria-y-del-sindicato-de-estudiantes)_
+_Puede_ _[leer aquí la entrevista en la web del Sindicato de Estudiantes.](https://sindicatodeestudiantes.net/index.php/noticias/obreros-y-estudiantes-unidos-y-adelante/entrevista-a-victor-martinez-miembro-del-comite-de-huelga-de-cgt-en-glovo-y-militante-de-izquierda-revolucionaria-y-del-sindicato-de-estudiantes)_
 
 El próximo 25 de diciembre y 1 de enero los trabajadores del sector rider irán a la primera huelga estatal en defensa de sus condiciones laborales. Cinco años despues de la aprobación de la ley _rider_ la subcontratación, la precariedad laboral y el parasitismo extremo no han frenado. Con esta huelga los trabajadores y trabajadoras de Glovo, Uber Eats, Just Eat y todas las subcontratas dicen basta ya y exigen una dignificación completa de sus puestos de trabajo.
 
