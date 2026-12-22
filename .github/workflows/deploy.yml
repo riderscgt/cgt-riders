@@ -15,11 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Dejar un solo artículo en portada
+        run: node scripts/una-portada.mjs
+        env:
+          ANTES: ${{ github.event.before }}
       - name: Mover imágenes nuevas a imgBB
         run: node scripts/subir-imagenes.mjs
         env:
@@ -35,7 +41,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Imágenes movidas a imgBB"
+            git commit -m "Imágenes movidas a imgBB y portada única"
             git pull --rebase origin main
             git push
           fi
