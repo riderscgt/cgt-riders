@@ -23,7 +23,7 @@ for (const f of cambios) {
   if (!existsSync(f)) continue;
   const fm = readFileSync(f, "utf8").split("---")[1] || "";
   if (/^borrador:\s*true/m.test(fm)) continue;
-  const slug = f.split("/").pop().replace(/\.md$/, "");
+  const slug = f.split("/").pop().replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
   urls.add(`https://${HOST}/noticias/${encodeURI(slug)}/`);
 }
 if (urls.size === 0) { console.log("Sin artículos nuevos o modificados; no se avisa."); process.exit(0); }
