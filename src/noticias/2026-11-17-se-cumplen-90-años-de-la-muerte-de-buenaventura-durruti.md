@@ -3,7 +3,7 @@ title: Se cumplen 90 años de la muerte de Buenaventura Durruti.
 date: 2026-11-17T04:09:00
 categoria: comunicados
 resumen: Qué nos queda de Durruti, todo; nuestra firme convicción desde Memoria Libertaria, que la sangre derramada por Durruti corre por nuestras venas, que su firme decisión de lucha por la necesaria transformación social es nuestro compromiso de mantener activo el combate contra la explotación social y contra el capitalismo opresor.
-imagen: /assets/uploads/20060706013957-durruti.webp
+imagen: https://i.ibb.co/Vpmtjmyp/20060706013957-durruti.webp
 autor: Joan Pinyana Mormeneo (Coordinador Memoria Libertaria CGT)
 destacada: false
 borrador: false
