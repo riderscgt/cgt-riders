@@ -20,7 +20,7 @@
     "datePublished": page.date | fechaIso,
     "dateModified": page.date | fechaIso,
     "inLanguage": "es",
-    "author": { "@type": ("Person" if (autor and autor != site.nombre) else "Organization"), "name": autor or site.nombre },
+    "author": { "@type": ("Organization" if (not autor or "CGT" in autor) else "Person"), "name": autor or site.nombre },
     "publisher": { "@type": "Organization", "name": site.nombre, "url": site.url + "/", "logo": { "@type": "ImageObject", "url": site.url + (site.logo | url) } }
   } %}<script type="application/ld+json">{{ artLd | dump | replace("<", "\\u003c") | safe }}</script>{% endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.nombre }}" href="{{ '/feed.xml' | url }}">
