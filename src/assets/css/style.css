@@ -159,6 +159,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
 
 /* Contenido incrustado en artículos (X, Instagram, vídeos) */
 .texto iframe{max-width:100%;border:0;margin:1.4em 0}
-.texto .twitter-tweet,.texto .twitter-tweet-rendered{margin:1.4em auto!important}
-.texto .instagram-media{max-width:540px!important;min-width:0!important;width:100%!important;margin:1.4em auto!important}
+.texto .twitter-tweet,.texto .twitter-tweet-rendered{margin:1.4em auto 1.4em 0!important}
+.texto .instagram-media,.texto .instagram-media-rendered{max-width:540px!important;min-width:0!important;width:100%!important;margin:1.4em auto 1.4em 0!important}
 .texto blockquote.twitter-tweet,.texto blockquote.instagram-media{border-left:0;padding:0;color:inherit}
