@@ -5,6 +5,10 @@ backend:
   branch: main
 
 locale: es
+# Nombres de archivo y direcciones de los artículos nuevos: sin tildes ni ñ
+slug:
+  encoding: ascii
+  clean_accents: true
 publish_mode: simple
 media_folder: src/assets/uploads
 public_folder: /assets/uploads

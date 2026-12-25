@@ -1,0 +1,14 @@
+---
+pagination:
+  data: collections.redirecciones
+  size: 1
+  alias: r
+permalink: "{{ r.viejo }}"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Redirigiendo…</title>
+<link rel="canonical" href="{{ site.url }}{{ r.nuevo }}">
+<meta http-equiv="refresh" content="0; url={{ r.nuevo }}">
+<meta name="robots" content="noindex">
+</head><body><p>Esta noticia ha cambiado de dirección: <a href="{{ r.nuevo }}">continuar</a>.</p></body></html>

@@ -1,6 +1,7 @@
 // Avisa a los buscadores (IndexNow: Bing, Yandex, Seznam, Naver...) de los artículos
 // nuevos o modificados en este despliegue. Google se entera por el sitemap.xml.
 import { execSync } from "node:child_process";
+import { slugUrl } from "./slug.mjs";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 
 const HOST = "www.cgtriders.net";
@@ -29,7 +30,7 @@ for (const f of cambios) {
   const perma = fm.match(/^permalink:\s*(\S+)/m)?.[1];
   if (!f.startsWith("src/noticias/")) { if (perma && !/\.\w+$/.test(perma)) urls.add(`https://${HOST}${encodeURI(perma)}`); continue; }
   const slug = f.split("/").pop().replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
-  urls.add(`https://${HOST}/noticias/${encodeURI(slug)}/`);
+  urls.add(`https://${HOST}/noticias/${slugUrl(slug)}/`);
 }
 if (urls.size === 0) { console.log("Sin artículos nuevos o modificados; no se avisa."); process.exit(0); }
 urls.add(`https://${HOST}/`);

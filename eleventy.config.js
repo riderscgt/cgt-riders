@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { slugUrl } from "./scripts/slug.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
@@ -19,6 +20,16 @@ export default function (eleventyConfig) {
       ""
     );
   });
+
+  // Las direcciones de los artículos nunca llevan tildes ni ñ
+  eleventyConfig.addFilter("slugUrl", slugUrl);
+  // Direcciones antiguas (con tildes o ñ) que redirigen a la nueva, para no romper enlaces ya publicados
+  eleventyConfig.addCollection("redirecciones", (api) =>
+    api
+      .getFilteredByGlob("src/noticias/*.md")
+      .filter((p) => !p.data.borrador && slugUrl(p.fileSlug) !== p.fileSlug)
+      .map((p) => ({ viejo: `/noticias/${p.fileSlug}/`, nuevo: `/noticias/${slugUrl(p.fileSlug)}/` }))
+  );
 
   const leerCategorias = () =>
     JSON.parse(fs.readFileSync("src/_data/categorias.json", "utf8")).lista;
