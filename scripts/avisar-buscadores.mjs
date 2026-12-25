@@ -17,7 +17,7 @@ if (process.env.TODOS === "1") {
   ];
 } else try {
   const rango = vacio ? "HEAD~1 HEAD" : `${antes} HEAD`;
-  cambios = execSync(`git diff --name-only --diff-filter=AM ${rango} -- src/noticias src/*.md`, { encoding: "utf8" })
+  cambios = execSync(`git -c core.quotepath=off diff --name-only --diff-filter=AM ${rango} -- src/noticias src/*.md`, { encoding: "utf8" })
     .split("\n").filter((f) => f.endsWith(".md"));
 } catch { console.log("No se pudo calcular el rango de cambios; solo se avisa de portada."); }
 
