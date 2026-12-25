@@ -3,7 +3,7 @@ title: Huelga estatal de riders en el estado español | Kurye Haber
 date: 2026-12-25T02:43:00
 categoria: internacional
 resumen: A continuación reproducimos el artículos publicado en el medio de comunicación internacional riders Kurye Haber.
-imagen: /assets/uploads/ispanya-grev-1024x576.webp
+imagen: https://i.ibb.co/HTG8HsbX/ispanya-grev-1024x576.webp
 autor: CGT
 destacada: false
 borrador: false
