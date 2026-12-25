@@ -10,3 +10,7 @@ borrador: false
 ---
 
 Por aquí dejamos el vídeo de la intervención de nuestro compañero en el programa.
+
+<!--embed-->
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Tf7AZAD6bWw?si=5zVO0_WalqqxCYNc&amp;start=11947" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!--/embed-->
