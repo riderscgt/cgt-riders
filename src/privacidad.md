@@ -39,7 +39,7 @@ No cedemos tus datos a nadie más, salvo que una ley nos obligue.
 
 Esta web **no utiliza cookies propias ni de analítica o publicidad**, y no usamos herramientas de seguimiento propias.
 
-Algunos artículos incluyen publicaciones de **X (Twitter)**, **Instagram** o vídeos externos. **No se cargan hasta que lo aceptas** en el aviso de cookies. Si aceptas, esas plataformas pueden instalar sus propias cookies y recoger datos sobre ti, como tu dirección IP, y son responsables de ellos según sus propias políticas. Puedes cambiar tu decisión en cualquier momento desde «Configurar cookies» en el pie de página. Más detalles en la [política de cookies](/cookies/).
+Algunos artículos incluyen publicaciones de **X (Twitter)**, **Instagram** o vídeos externos. Esos contenidos se cargan directamente desde los servidores de esas plataformas al abrir el artículo, por lo que **pueden instalar sus propias cookies y recoger datos sobre ti**, como tu dirección IP. Son responsables de ellos según sus propias políticas. Puedes bloquear las cookies de terceros en tu navegador. Más detalles en la [política de cookies](/cookies/).
 
 ## Tus derechos
 
