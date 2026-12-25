@@ -31,6 +31,12 @@ export default function (eleventyConfig) {
       .map((p) => ({ viejo: `/noticias/${p.fileSlug}/`, nuevo: `/noticias/${slugUrl(p.fileSlug)}/` }))
   );
 
+  // Los vídeos incrustados (iframe) no se cargan hasta que la persona acepta las cookies de terceros
+  eleventyConfig.addTransform("iframesConConsentimiento", (contenido, ruta) => {
+    if (!ruta || !ruta.endsWith(".html") || ruta.includes("/admin/")) return contenido;
+    return contenido.replace(/<iframe\b([^>]*?)\ssrc=/gi, "<iframe$1 data-src=");
+  });
+
   const leerCategorias = () =>
     JSON.parse(fs.readFileSync("src/_data/categorias.json", "utf8")).lista;
 
