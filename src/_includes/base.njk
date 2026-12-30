@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {{ site.nombre }}{% else %}{{ site.titulo or site.nombre }}{% endif %}</title>
   {% if noindex %}<meta name="robots" content="noindex">{% endif %}
-  <meta name="description" content="{{ resumen or site.descripcion }}">
+  {% set desc = resumen or descripciones[page.url] or (cat.descripcion if cat) or site.descripcion %}
+  <meta name="description" content="{{ desc }}">
+  {% if not noindex and page.url != "/404.html" %}<link rel="canonical" href="{{ site.url }}{{ page.url | url | urlEnc }}">{% endif %}
   <meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ title or site.titulo or site.nombre }}">
-  <meta property="og:description" content="{{ resumen or site.descripcion }}">
+  <meta property="og:description" content="{{ desc }}">
   {% set og = portada or imagen or site.logo %}{% set ogUrl = (og if og.startsWith('http') else (site.url + (og | url))) %}
   <meta property="og:site_name" content="{{ site.nombre }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url | url | urlEnc }}">
@@ -17,7 +19,7 @@
   {% set conFoto = (portada or imagen) %}
   <meta name="twitter:card" content="{{ 'summary_large_image' if conFoto else 'summary' }}">
   <meta name="twitter:title" content="{{ title or site.titulo or site.nombre }}">
-  <meta name="twitter:description" content="{{ resumen or site.descripcion }}">
+  <meta name="twitter:description" content="{{ desc }}">
   {% if og %}<meta name="twitter:image" content="{{ ogUrl }}">{% endif %}
   {% if categoria %}{% set imgLd = portada or imagen or site.logo %}{% set imgUrl = imgLd if imgLd.startsWith('http') else (site.url + (imgLd | url)) %}{% set artLd = {
     "@context": "https://schema.org",

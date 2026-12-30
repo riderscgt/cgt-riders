@@ -19,7 +19,7 @@ El comité de empresa tiene derecho a ser informado de los **parámetros, reglas
 
 - Debe pagarse **puntualmente y con recibo de salarios (nómina)**, y el periodo de pago no puede superar un mes.
 - Tienes derecho a **anticipos** sobre el trabajo ya realizado.
-- Según la guía, el Salario Mínimo Interprofesional fijado para 2025 es de **1.184 euros al mes en 14 pagas**. Es inembargable. Comprueba siempre la cifra vigente.
+- El Salario Mínimo Interprofesional a jornada completa es de **1.286 euros al mes en 14 pagas** desde el 1 de enero de 2027 (Real Decreto 1013/2026). La cifra de 2026 es de 1.221 euros. Es inembargable. Comprueba siempre la cifra vigente.
 - El Estatuto de los Trabajadores (art. 28) prohíbe la discriminación salarial, directa e indirecta, por razón de sexo.
 - **Si no te pagan:** el retraso o impago grave puede ser causa para pedir la extinción del contrato con indemnización igual a la del despido improcedente. La guía considera que hay retraso cuando se superan 15 días de la fecha fijada para el pago, y causa suficiente cuando se deben tres mensualidades completas en un año (aunque no sean seguidas) o hay retraso durante seis meses. Un retraso breve y esporádico, o el impago de un solo mes, no basta. Hasta que haya sentencia **no debes abandonar el puesto**, porque se consideraría dimisión.
 

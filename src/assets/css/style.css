@@ -126,7 +126,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .5em}
   .menu{display:none}.menu.abierto{display:block}
   .menu>ul{flex-direction:column;padding:0 12px}
   .sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 6px 16px}
-  .barra .redes{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
