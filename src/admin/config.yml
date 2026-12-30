@@ -49,11 +49,11 @@ collections:
         value_field: "lista.*.slug"
         display_fields: ["lista.*.nombre"]
       - { label: Resumen (entradilla), name: resumen, widget: text, required: false }
-      - { label: Imagen principal, name: imagen, widget: image, required: false }
+      - { label: Imagen principal, name: imagen, widget: imgbb, required: false }
       - { label: Autoría, name: autor, widget: string, required: false }
       - { label: Noticia destacada en portada, name: destacada, widget: boolean, default: false }
       - { label: Borrador (no publicar), name: borrador, widget: boolean, default: false }
-      - { label: Texto, name: body, widget: markdown }
+      - { label: Texto, name: body, widget: markdown, editor_components: [code-block, foto, embed] }
 
   - name: paginas
     label: Páginas
@@ -63,13 +63,13 @@ collections:
         file: src/derechos.md
         fields:
           - { label: Título, name: title, widget: string }
-          - { label: Texto, name: body, widget: markdown }
+          - { label: Texto, name: body, widget: markdown, editor_components: [code-block, foto, embed] }
       - label: Política de privacidad
         name: privacidad
         file: src/privacidad.md
         fields:
           - { label: Título, name: title, widget: string }
-          - { label: Texto, name: body, widget: markdown }
+          - { label: Texto, name: body, widget: markdown, editor_components: [code-block, foto, embed] }
 
   - name: ajustes
     label: Ajustes de la web
@@ -84,7 +84,7 @@ collections:
           - { label: Descripción, name: descripcion, widget: text }
           - { label: "URL pública de la web", name: url, widget: string }
           - { label: Color principal, name: color, widget: color }
-          - { label: Logo, name: logo, widget: image, required: false }
+          - { label: Logo, name: logo, widget: imgbb, required: false }
           - { label: Correo de contacto/prensa, name: email, widget: string }
           - { label: "Enlace del formulario (Formspree)", name: formulario, widget: string }
           - { label: "Enlace al boletín (opcional)", name: boletin, widget: string, required: false }
