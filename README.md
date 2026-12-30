@@ -35,5 +35,5 @@ Al elegir una foto en el panel, se reduce en el navegador y se envía al Worker 
 
 - La clave de imgBB es el secreto `IMGBB_API_KEY` del Worker: **no se escribe nunca en este repositorio, que es público**. Se cambia en Cloudflare: *Workers & Pages → subir-fotos → Settings*.
 - Si cambia el dominio de la web, hay que añadirlo a `ORIGENES` en el Worker.
-- Red de seguridad: si alguna foto llega a `src/assets/uploads`, al publicar se pasa a imgBB sola (`scripts/subir-imagenes.mjs`, secreto `IMGBB_KEY` de GitHub).
+- La única clave que se usa es la de Cloudflare: en GitHub no hay clave de imgBB ni se guardan fotos.
 - Galería: el apartado *Fotos* del panel enseña las fotos de imgBB, dónde se usan y su enlace. imgBB no permite pedir la lista de fotos, así que se saca de las noticias, los borradores y lo subido desde ese navegador. Borrar una foto se hace en imgbb.com.

@@ -30,10 +30,10 @@ if (antes && !/^0+$/.test(antes)) {
   } catch { /* sin historial: se usa la fecha */ }
 }
 // Si no se puede saber qué se tocó ahora, gana el último editado en el panel
-// (se ignoran los commits automáticos de imágenes).
+// (se ignoran los commits automáticos).
 const ultimaEdicion = (f) => {
   try {
-    return Number(execSync(`git log -1 --format=%ct --invert-grep --grep="Imágenes movidas" -- "${f}"`, { encoding: "utf8" }).trim()) || 0;
+    return Number(execSync(`git log -1 --format=%ct --invert-grep --grep="Imágenes movidas" --grep="^Portada única" -- "${f}"`, { encoding: "utf8" }).trim()) || 0;
   } catch { return 0; }
 };
 for (const a of destacados) a.edicion = ultimaEdicion(a.f);

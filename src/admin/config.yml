@@ -16,20 +16,7 @@ public_folder: /assets/uploads
 asset_library:
   readonly: true
 
-# Las fotos van directas a imgBB por la pasarela de Cloudflare (imagenes.js y pasarela/worker.js):
-# no pasan por GitHub. Lo de abajo solo se usa si alguien sube algo desde la sección de archivos.
-# Ahí las fotos se reducen en el navegador ANTES de llegar a GitHub:
-# WebP con buena calidad y 1920 px como máximo (las más pequeñas no se tocan).
-media_libraries:
-  default:
-    config:
-      transformations:
-        raster_image:
-          format: webp
-          quality: 85
-          width: 1920
-          height: 1920
-
+# Las fotos van directas a imgBB por la pasarela de Cloudflare (imagenes.js y pasarela/worker.js): no pasan por GitHub.
 collections:
   - name: noticias
     label: Noticias
