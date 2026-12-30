@@ -54,6 +54,20 @@ export default function (eleventyConfig) {
     }));
   });
 
+  // Fotos usadas en la web, para la galería del panel (/admin/fotos.json)
+  eleventyConfig.addFilter("fotosWeb", (noticias, sueltas, site) => ({
+    publicadas: (noticias || []).map((p) => p.inputPath.split("/").pop().normalize("NFC")),
+    fotos: [
+      ...(noticias || []).flatMap((p) =>
+        [...new Set([p.data.imagen, ...(p.rawInput.match(/https:\/\/i\.ibb\.co\/[^\s)"'<>]+/g) || [])])]
+          .filter(Boolean)
+          .map((url) => ({ url, donde: p.data.title, fecha: new Date(p.date).toISOString().slice(0, 10) }))
+      ),
+      ...(sueltas || []).map((f) => ({ url: f.url, fecha: f.fecha })),
+      ...(site.logo ? [{ url: site.logo, donde: "Logo de la cabecera" }] : []),
+    ],
+  }));
+
   // Filtros
   const fmt = new Intl.DateTimeFormat("es-ES", {
     day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid",

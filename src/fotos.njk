@@ -1,0 +1,5 @@
+---
+permalink: /admin/fotos.json
+eleventyExcludeFromCollections: true
+---
+{{ collections.noticias | fotosWeb(fotos, site) | dump | safe }}

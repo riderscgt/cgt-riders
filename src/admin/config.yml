@@ -12,6 +12,9 @@ slug:
 publish_mode: simple
 media_folder: src/assets/uploads
 public_folder: /assets/uploads
+# Nada de guardar fotos en GitHub desde el panel: la galería es el apartado «Fotos» (imgBB)
+asset_library:
+  readonly: true
 
 # Las fotos van directas a imgBB por la pasarela de Cloudflare (imagenes.js y pasarela/worker.js):
 # no pasan por GitHub. Lo de abajo solo se usa si alguien sube algo desde la sección de archivos.
