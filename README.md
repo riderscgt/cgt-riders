@@ -30,7 +30,9 @@ Un dominio .org/.es cuesta unos 10 €/año (único coste posible). En *Settings
 - Para probar en local: `npm install` y `npm start`.
 - Una categoría nueva: *Ajustes → Categorías* y, si quieres, añádela al menú.
 
-## Fotos en imgBB (automático)
-1. En GitHub: *Settings → Secrets and variables → Actions → New repository secret*. Nombre: `IMGBB_KEY`; valor: tu clave de imgBB.
-2. Sube las fotos desde el panel como siempre. Al publicar, la web las reduce, las sube a imgBB y sustituye el enlace sola (`scripts/subir-imagenes.mjs`).
-Todas las fotos salen del repositorio; las que no se usan en ninguna noticia se anotan en `src/_data/fotos.json`. Sin el secreto, las fotos se quedan en el repositorio.
+## Fotos: panel → Cloudflare → imgBB
+Al elegir una foto en el panel, se reduce en el navegador y se envía al Worker `subir-fotos` de Cloudflare (código en `pasarela/worker.js`). El Worker comprueba que quien sube tiene permiso de escritura en este repositorio y la guarda en imgBB. En GitHub solo queda el enlace.
+
+- La clave de imgBB es el secreto `IMGBB_API_KEY` del Worker: **no se escribe nunca en este repositorio, que es público**. Se cambia en Cloudflare: *Workers & Pages → subir-fotos → Settings*.
+- Si cambia el dominio de la web, hay que añadirlo a `ORIGENES` en el Worker.
+- Red de seguridad: si alguna foto llega a `src/assets/uploads`, al publicar se pasa a imgBB sola (`scripts/subir-imagenes.mjs`, secreto `IMGBB_KEY` de GitHub).

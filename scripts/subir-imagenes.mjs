@@ -8,7 +8,7 @@ import sharp from "sharp";
 const CLAVE = process.env.IMGBB_KEY;
 const DESTINO = process.env.IMGBB_ENDPOINT || "https://api.imgbb.com/1/upload";
 const CARPETA = "src/assets/uploads";
-const EXT_IMG = /\.(jpe?g|png|webp|gif)$/i;
+const EXT_IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
 const EXT_TEXTO = /\.(md|njk|json|yml|yaml|html|css)$/i;
 const MAX_BYTES = 32 * 1024 * 1024; // límite de imgBB
 const LADO_MAX = 1920;
@@ -35,8 +35,9 @@ async function optimizar(buf, nombre) {
     const meta = await base.metadata();
     const cabe = meta.width <= LADO_MAX && meta.height <= LADO_MAX;
     // Si ya viene reducida por el panel, se sube tal cual (sin comprimir dos veces)
-    if (cabe && buf.length < 2 * 1024 * 1024) return buf;
+    if (cabe && !/\.avif$/i.test(nombre) && buf.length < 2 * 1024 * 1024) return buf;
     const img = base.rotate().resize({ width: LADO_MAX, height: LADO_MAX, fit: "inside", withoutEnlargement: true });
+    if (/\.avif$/i.test(nombre)) return await img.webp({ quality: 85 }).toBuffer();
     if (/\.png$/i.test(nombre)) return await img.png({ compressionLevel: 9 }).toBuffer();
     if (/\.webp$/i.test(nombre)) return await img.webp({ quality: 85 }).toBuffer();
     return await img.jpeg({ quality: 88 }).toBuffer();
@@ -67,11 +68,12 @@ const registro = fs.existsSync(REGISTRO) ? JSON.parse(fs.readFileSync(REGISTRO, 
 const largoInicial = registro.length;
 
 for (const nombre of imagenes) {
-  const variantes = [...new Set([
-    `/assets/uploads/${nombre}`,
-    `/assets/uploads/${encodeURI(nombre)}`,
-    `/assets/uploads/${nombre.replace(/ /g, "%20")}`,
-  ])];
+  // Todas las formas en que el nombre puede aparecer escrito (tildes de Mac, espacios, símbolos, paréntesis)
+  const formas = [nombre, nombre.normalize("NFC"), nombre.normalize("NFD")]
+    .flatMap((n) => [n, encodeURI(n), encodeURIComponent(n), n.replace(/ /g, "%20")])
+    .flatMap((n) => [n, n.replace(/&/g, "&amp;"), n.replace(/\(/g, "%28").replace(/\)/g, "%29")])
+    .flatMap((n) => [n, n.replace(/([()_*[\]])/g, "\\$1"), n.replace(/([()])/g, "\\$1")]);
+  const variantes = [...new Set(formas)].map((n) => `/assets/uploads/${n}`).sort((a, b) => b.length - a.length);
   const usadoEn = textos.filter((t) => {
     const c = fs.readFileSync(t, "utf8");
     return variantes.some((v) => c.includes(v));
@@ -82,7 +84,7 @@ for (const nombre of imagenes) {
   const buf = await optimizar(datos, nombre);
   if (buf.length > MAX_BYTES) { console.log(`Se omite ${nombre}: pesa más de 32 MB`); continue; }
   console.log(`Subiendo ${nombre} (${Math.round(buf.length / 1024)} KB)…`);
-  const url = await subir(buf, nombre);
+  const url = await subir(buf, nombre.replace(/\.avif$/i, ".webp"));
   if (!url) { console.log(`  No se pudo subir ${nombre}; se deja en el repositorio.`); continue; }
   if (!usadoEn.length) registro.push({ archivo: nombre, url, fecha: new Date().toISOString().slice(0, 10) });
   for (const t of usadoEn) {

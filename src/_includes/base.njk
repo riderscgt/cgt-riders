@@ -43,6 +43,16 @@
   <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "Organization", "name": site.nombre, "url": site.url + "/", "logo": site.url + "/assets/img/icono-512.png", "sameAs": ["https://x.com/cgt_delivery", "https://www.instagram.com/cgtriders/"] } | dump | safe }}</script>{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}?v={{ build }}">
   <style>:root{--primario:{{ site.color }}}</style>
+  <script>
+  // Si imgBB falla, la foto se pide a la copia de Cloudflare; si tampoco está, se oculta en vez de verse rota.
+  addEventListener('error', (e) => {
+    const i = e.target;
+    if (!i || i.tagName !== 'IMG') return;
+    const m = /^https:\/\/i\.ibb\.co\/(.+)$/.exec(i.src);
+    if (m) i.src = 'https://subir-fotos.cgtriders1936.workers.dev/f/' + m[1];
+    else i.style.visibility = 'hidden';
+  }, true);
+  </script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>

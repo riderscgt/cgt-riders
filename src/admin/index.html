@@ -8,7 +8,9 @@
   <link href="config.yml" type="text/yaml" rel="cms-config-url">
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <!-- Versión fijada y comprobada: para actualizar hay que cambiar el número y el integrity a la vez. -->
+  <script src="https://unpkg.com/@sveltia/cms@5.26.1/dist/sveltia-cms.js" integrity="sha384-7hfFSCfS/2Qe5QzusSV8Ez7znAchBSTJbBJGc81ttgtzJKbprPZRnuY89o3LsW0p" crossorigin="anonymous"></script>
+  <script src="imagenes.js"></script>
   <script>
     // Bloque "Insertar publicación": pega el código de inserción de X, Instagram, YouTube...
     CMS.registerEditorComponent({
