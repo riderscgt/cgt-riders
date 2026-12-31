@@ -1,7 +1,7 @@
 ---
 title: La primera jornada de la huelga estatal en el sector rider ha sido un éxito ¡El 1 de enero volvemos a la huelga!
 date: 2026-12-30T17:37:00
-categoria: campanas
+categoria: cronicas
 resumen: Tras hacer un poco el balance, solo tenemos una cosa clara, debemos seguir luchando, organizándonos en las calles y dando lecciones de dignidad obrera frente a una patronal de delivery que ha desatado una batalla sin cuartel contra nosotros, los riders.
 imagen: https://i.ibb.co/hxM5yY0b/imagen-articulo-web.webp
 autor: CGT
